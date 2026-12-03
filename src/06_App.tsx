@@ -52,7 +52,7 @@ export default function App() {
   const [mobileViewport, setMobileViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 780px)').matches)
   const [autonomy, setAutonomy] = useState<AutonomyState>(() => initialAutonomy(envelope.state.room, typeof window !== 'undefined' && window.matchMedia('(max-width: 780px)').matches))
   const state = envelope.state
-  const autonomyContext: AutonomyContext = { room: state.room, outfit: state.outfit, activity: state.activity, mood: state.mood, energy: state.energy, sharkPlush: state.sharkPlush, mobile: mobileViewport }
+  const autonomyContext: AutonomyContext = { room: state.room, outfit: state.outfit, activity: state.activity, mood: state.mood, energy: state.energy, sharkPlush: state.sharkPlush, mobile: mobileViewport, localHour: clock.getHours() }
   const currentActions = actionItems[state.room][interactionKind]
   const currentOutfits = outfitItems[state.room]
 
@@ -80,11 +80,13 @@ export default function App() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setAutonomy((current) => current.pose === 'walk'
-        ? { ...current, pose: 'stand', x: current.targetX, targetX: current.targetX, bottom: 4 }
-        : nextAutonomy(current, autonomyContext))
+        ? { ...current, pose: 'stand', x: current.targetX, targetX: current.targetX, bottom: current.bottom }
+        : current.pose === 'sleep' && autonomyContext.activity === '睡眠'
+          ? current
+          : nextAutonomy(current, autonomyContext))
     }, autonomyDelay(autonomyContext, autonomy.pose))
     return () => window.clearTimeout(timer)
-  }, [autonomy, autonomyContext.room, autonomyContext.outfit, autonomyContext.activity, autonomyContext.mood, autonomyContext.energy, autonomyContext.sharkPlush, autonomyContext.mobile])
+  }, [autonomy, autonomyContext.room, autonomyContext.outfit, autonomyContext.activity, autonomyContext.mood, autonomyContext.energy, autonomyContext.sharkPlush, autonomyContext.mobile, autonomyContext.localHour])
 
   const commit = useCallback((next: GameState) => {
     const updated = { ...next, updatedAt: Date.now() }

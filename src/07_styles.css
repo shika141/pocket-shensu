@@ -494,3 +494,27 @@
   .game-scene .dashboard-art{height:64px;}
   .game-scene .dashboard-content{padding:4px 6px 5px;}
 }
+
+/* 023｜角色尺寸依場景與裝置調整；同一錨點以腳底定位，圖片只設高度並保留原長寬比。 */
+.game-scene .character-anchor{height:var(--shensu-size-desktop,46%);min-height:176px;max-height:calc(100% - 24px);width:max-content;align-items:flex-end;}
+.game-scene.room-living{--shensu-size-desktop:46%;}
+.game-scene.room-bedroom{--shensu-size-desktop:44%;}
+.game-scene.room-kitchen{--shensu-size-desktop:46%;}
+.game-scene.room-pool{--shensu-size-desktop:47%;}
+.game-scene .character-anchor .character{width:auto;height:100%;max-width:none;max-height:100%;object-fit:contain;object-position:center bottom;transform:none;transform-origin:center bottom;}
+.game-scene .character-anchor.pose-idle .character{animation:shensu-idle 5.8s ease-in-out infinite;}
+.game-scene .character-anchor.pose-walk .character{animation:shensu-walk 520ms ease-in-out infinite alternate;}
+.game-scene .character-anchor.pose-sit .character,.game-scene .character-anchor.pose-sleep .character{animation:none;}
+.game-scene .character-anchor.pose-hug .character{animation:shensu-hug 4.6s ease-in-out infinite;}
+@keyframes shensu-idle{0%,100%{translate:0 0}50%{translate:0 -1.5px}}
+@keyframes shensu-walk{from{translate:0 0;rotate:-1deg}to{translate:0 -3px;rotate:1deg}}
+@keyframes shensu-hug{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@media(max-width:780px){
+  .game-scene .character-anchor{height:var(--shensu-size-mobile,51%);min-height:166px;max-height:calc(100% - 22px);}
+  .game-scene.room-living{--shensu-size-mobile:51%;}
+  .game-scene.room-bedroom{--shensu-size-mobile:49%;}
+  .game-scene.room-kitchen{--shensu-size-mobile:50%;}
+  .game-scene.room-pool{--shensu-size-mobile:51%;}
+}
+@media(max-width:380px){.game-scene .character-anchor{min-height:158px;max-height:calc(100% - 20px)}}
+@media(prefers-reduced-motion:reduce){.game-scene .character-anchor .character{animation:none!important}}
