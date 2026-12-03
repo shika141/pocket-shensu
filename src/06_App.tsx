@@ -288,8 +288,13 @@ export default function App() {
       </button>
     </header>
     <section className="game-layout">
-      <aside className="scene-dashboard" aria-label="沈溯海洋系生活狀態面板">
-        <img className="dashboard-reference-art" src="/assets/ui/shensu-status-panel-020.png" alt="沈溯海洋系生活狀態面板插畫"/>
+      <section className={`game-scene room-${state.room}`} aria-label="沈溯目前所在場景">
+        <Scene room={state.room}/>
+        <aside className="scene-dashboard" aria-label="沈溯海洋系生活狀態面板">
+          <picture className="dashboard-art">
+            <source media="(max-width: 780px)" srcSet="/assets/ui/shensu-status-panel-mobile-022.webp"/>
+            <img className="dashboard-reference-art" src="/assets/ui/shensu-status-panel-021.png" alt="鯊魚主題狀態面板插畫"/>
+          </picture>
         <div className="dashboard-content">
           <div className="dashboard-topline">
             <div className="dashboard-identity"><div><strong>沈溯</strong><span>SHENSU · 24</span></div><i className="status-dot" title={syncText}/></div>
@@ -299,15 +304,13 @@ export default function App() {
             <div className="dashboard-note"><span>今天也要<br/>游得更快。</span><Heart size={15}/></div>
           </div>
           <div className="dashboard-stats">
-            <div className="relationship dashboard-relationship"><div><Heart size={16}/><span>親密</span><small>{relationship(state.intimacy)}</small></div><strong>{state.intimacy}/100</strong><div className="heart-meter"><i style={{ width: `${state.intimacy}%` }}/></div></div>
+            <div className="relationship dashboard-relationship"><div><Heart size={16}/><span>兩人的關係</span><small>{relationship(state.intimacy)}</small></div><strong>{state.intimacy}/100</strong><div className="heart-meter"><i style={{ width: `${state.intimacy}%` }}/></div></div>
             <Stat label="飽足" value={state.hunger} color="blue"/><Stat label="體力" value={state.energy} color="silver"/><Stat label="清潔" value={state.cleanliness} color="teal"/>
             <div className="dashboard-mood"><span><Smile size={16}/>心情</span><strong>{state.mood}</strong></div>
             <div className="dashboard-skill"><small>蝶泳熟練</small><strong>{state.swimSkill}</strong></div>
           </div>
         </div>
-      </aside>
-      <section className={`game-scene room-${state.room}`} aria-label="沈溯目前所在場景">
-        <Scene room={state.room}/>
+        </aside>
         <Character outfit={state.outfit} mood={state.mood} autonomy={autonomy}/>
         {state.sharkPlush && state.room !== 'pool' && !['sleep', 'shark'].includes(state.outfit) && <div className="plush">🦈</div>}
         {dialogueVisible && <div className="scene-dialogue" role="status" aria-live="polite"><span>沈溯 · {state.activity}</span><p>{state.lastInteraction || speech(state.mood, state.activity)}</p></div>}

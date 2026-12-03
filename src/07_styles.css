@@ -93,6 +93,7 @@
   .scene-status .relationship small{font-size:7px;}
   .scene-facts{font-size:7px;}
 }
+
 @media(max-width:380px){
   .game-scene{--shensu-height:40%;--shensu-floor:4%;}
   .game-scene.room-living,.game-scene.room-pool{--shensu-height:40%;--shensu-x:64%;}
@@ -373,4 +374,123 @@
   .dashboard-skill{position:relative;inset:auto;grid-column:1 / -1;justify-content:center;min-height:26px;padding:4px 7px;}
   .dashboard-skill small{font-size:7px;}
   .dashboard-skill strong{font-size:10px;}
+}
+
+/* 021｜依新版插畫縮成場景左上角的緊湊狀態卡，關係欄使用「兩人的關係」。 */
+.game-scene>.scene-dashboard{position:absolute;z-index:6;top:12px;left:12px;right:auto;bottom:auto;inset-block:auto;width:clamp(260px,27vw,330px);height:auto;aspect-ratio:3/2;max-height:none;margin:0;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fffdf8;box-shadow:0 5px 17px #324d682c;backdrop-filter:none;color:#3e5878;}
+.game-scene>.scene-dashboard:before,.game-scene>.scene-dashboard:after{display:none;}
+.game-scene .dashboard-reference-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;}
+.game-scene .dashboard-content{position:absolute;inset:0;}
+.game-scene .dashboard-topline{position:absolute;inset:0;display:block;padding:0;border:0;}
+.game-scene .dashboard-identity,.game-scene .dashboard-note{display:none;}
+.game-scene .dashboard-time,.game-scene .dashboard-location,.game-scene .dashboard-outfit{position:absolute;min-width:0;display:flex;align-items:center;gap:4px;padding:2px 5px;border:1px solid #d9d9d2;border-radius:6px;background:#fffdf8;box-shadow:0 1px 3px #51647e20;}
+.game-scene .dashboard-time{left:43.5%;top:15.5%;width:35%;height:17%;}
+.game-scene .dashboard-location{left:46%;top:79%;width:34%;height:11%;}
+.game-scene .dashboard-outfit{left:79%;top:15.5%;width:17%;height:17%;}
+.game-scene .dashboard-time svg,.game-scene .dashboard-location svg,.game-scene .dashboard-outfit svg{flex:none;width:13px;height:13px;color:#4f83c0;}
+.game-scene .dashboard-time span,.game-scene .dashboard-location span,.game-scene .dashboard-outfit span{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.game-scene .dashboard-time small,.game-scene .dashboard-location small,.game-scene .dashboard-outfit small{font:7px 'DM Mono';letter-spacing:0;color:#7789a2;}
+.game-scene .dashboard-time strong,.game-scene .dashboard-location strong,.game-scene .dashboard-outfit strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;line-height:1.15;font-weight:600;color:#3c587d;}
+.game-scene .dashboard-time strong{display:flex;gap:2px;align-items:baseline;font:500 9px 'DM Mono';}
+.game-scene .dashboard-time strong em{font-style:normal;font-size:7px;}
+.game-scene .dashboard-outfit svg{display:none;}
+.game-scene .dashboard-stats{position:absolute;left:45%;top:38.2%;width:45%;height:40.5%;display:flex;flex-direction:column;justify-content:space-between;gap:0;padding:4px 6px;border:1px solid #d7d9d7;border-radius:9px;background:#fffdf8;box-shadow:0 1px 4px #41566e24;}
+.game-scene .dashboard-relationship,.game-scene .dashboard-stats>.stat-row,.game-scene .dashboard-mood{position:relative;flex:1;min-height:0;width:100%;margin:0;display:grid;grid-template-columns:1fr auto;align-content:center;gap:0 4px;padding:1px 2px;border:0;border-bottom:1px dashed #d7dde6;border-radius:0;background:transparent;box-shadow:none;}
+.game-scene .dashboard-relationship{grid-template-columns:1fr auto;border-bottom-color:#e7cbd0;}
+.game-scene .dashboard-relationship>div:first-child{display:flex;align-items:center;gap:2px;font-size:8px;line-height:1;color:#4e6381;white-space:nowrap;}
+.game-scene .dashboard-relationship>div:first-child svg{width:11px;height:11px;color:#e77b94;}
+.game-scene .dashboard-relationship>div:first-child small{font-size:6px;color:#8b7880;}
+.game-scene .dashboard-relationship>strong{font:500 8px 'DM Mono';color:#495f7e;}
+.game-scene .dashboard-relationship .heart-meter{grid-column:1 / -1;height:3px;border:1px solid #d69baa;background:#fff0f2;}
+.game-scene .dashboard-relationship .heart-meter i{background:linear-gradient(100deg,#f4a1ad,#ec7790);}
+.game-scene .dashboard-stats .stat-row{display:grid;grid-template-columns:1fr auto;align-content:center;margin:0;padding:1px 2px;border:0;border-bottom:1px dashed #d7dde6;border-radius:0;background:transparent;box-shadow:none;}
+.game-scene .dashboard-stats .stat-row>div:first-child{margin:0;display:flex;align-items:center;justify-content:space-between;color:#526987;font-size:8px;line-height:1;}
+.game-scene .dashboard-stats .stat-row>div:first-child span{display:flex;align-items:center;gap:3px;font-size:8px;}
+.game-scene .dashboard-stats .stat-row>div:first-child svg{width:11px;height:11px;padding:1px;border-radius:50%;color:#4d81bb;background:#e8f2ff;}
+.game-scene .dashboard-stats .stat-row b{font:500 8px 'DM Mono';color:#435e81;}
+.game-scene .dashboard-stats .bar{grid-column:1 / -1;height:3px;border:1px solid #779bc5;border-radius:99px;background:#f3f5f4;}
+.game-scene .dashboard-stats .bar i{border-radius:99px;background:linear-gradient(110deg,#6fa5df,#a9c9ed);}
+.game-scene .dashboard-stats .stat-silver .bar i{background:linear-gradient(110deg,#829cb8,#b8ccdf);}
+.game-scene .dashboard-stats .stat-teal .bar i{background:linear-gradient(110deg,#76b5cf,#acd9e6);}
+.game-scene .dashboard-mood{display:flex;align-items:center;justify-content:space-between;border-bottom:0;}
+.game-scene .dashboard-mood>span{display:flex;align-items:center;gap:3px;font-size:8px;color:#526987;}
+.game-scene .dashboard-mood svg{width:11px;height:11px;color:#4d81bb;}
+.game-scene .dashboard-mood strong{font-size:8px;color:#465f80;}
+.game-scene .dashboard-skill{position:absolute;left:0;top:calc(100% + 1px);display:flex;align-items:center;gap:3px;padding:1px 4px;border:1px dashed #9bb8d7;border-radius:5px;background:#fffdf8;color:#526987;white-space:nowrap;}
+.game-scene .dashboard-skill small{font-size:6px;color:#617c9f;}
+.game-scene .dashboard-skill strong{font:500 8px 'DM Mono';color:#405e84;}
+@media(max-width:780px){
+  .game-scene>.scene-dashboard{top:8px;left:8px;width:clamp(220px,64vw,245px);height:auto;aspect-ratio:3/2;max-height:none;margin:0;padding:0;border:0;border-radius:9px;overflow:hidden;}
+  .game-scene .dashboard-reference-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;}
+  .game-scene .dashboard-content{position:absolute;inset:0;padding:0;background:none;}
+  .game-scene .dashboard-topline{position:absolute;inset:0;display:block;padding:0;border:0;}
+  .game-scene .dashboard-time,.game-scene .dashboard-location,.game-scene .dashboard-outfit{position:absolute;min-height:0;gap:3px;padding:2px 3px;border-radius:4px;}
+  .game-scene .dashboard-time{left:43.5%;top:15.5%;width:35%;height:17%;grid-column:auto;}
+  .game-scene .dashboard-location{left:46%;top:79%;width:34%;height:11%;grid-column:auto;}
+  .game-scene .dashboard-outfit{left:79%;top:15.5%;width:17%;height:17%;grid-column:auto;}
+  .game-scene .dashboard-time svg,.game-scene .dashboard-location svg,.game-scene .dashboard-outfit svg{width:10px;height:10px;}
+  .game-scene .dashboard-time small,.game-scene .dashboard-location small,.game-scene .dashboard-outfit small{font-size:6px;}
+  .game-scene .dashboard-time strong{font-size:8px;}
+  .game-scene .dashboard-time strong em{font-size:6px;}
+  .game-scene .dashboard-location strong,.game-scene .dashboard-outfit strong{font-size:7px;}
+  .game-scene .dashboard-stats{left:45%;top:38.2%;width:45%;height:40.5%;padding:3px 4px;border-radius:7px;}
+  .game-scene .dashboard-relationship>div:first-child,.game-scene .dashboard-stats .stat-row>div:first-child,.game-scene .dashboard-stats .stat-row>div:first-child span,.game-scene .dashboard-mood>span{font-size:8px;}
+  .game-scene .dashboard-relationship>div:first-child svg,.game-scene .dashboard-stats .stat-row>div:first-child svg,.game-scene .dashboard-mood svg{width:9px;height:9px;}
+  .game-scene .dashboard-relationship>div:first-child small{font-size:6px;}
+  .game-scene .dashboard-relationship>strong,.game-scene .dashboard-stats .stat-row b,.game-scene .dashboard-mood strong{font-size:8px;}
+  .game-scene .dashboard-relationship .heart-meter,.game-scene .dashboard-stats .bar{height:3px;}
+  .game-scene .dashboard-skill{top:calc(100% + 1px);padding:0 3px;}
+  .game-scene .dashboard-skill small{font-size:5px;}
+  .game-scene .dashboard-skill strong{font-size:7px;}
+}
+@media(max-width:360px){.game-scene>.scene-dashboard{width:clamp(220px,68vw,235px)}.game-scene .dashboard-stats{padding:2px 3px}}
+
+/* 022｜手機專用直式小型狀態卡：插畫置頂，時間、位置與狀態清楚直排。 */
+.game-scene .dashboard-art{position:absolute;inset:0;display:block;}
+@media(max-width:780px){
+  .game-scene>.scene-dashboard{top:8px;left:8px;right:auto;width:min(192px,52vw);height:auto;max-height:min(72vh,340px);aspect-ratio:auto;display:flex;flex-direction:column;border:1px solid #d8e2ef;border-radius:12px;background:#fffcf7f5;box-shadow:0 4px 14px #344f6a2b;overflow:hidden;overflow-y:auto;overscroll-behavior:contain;}
+  .game-scene .dashboard-art{position:relative;inset:auto;flex:none;width:100%;height:72px;overflow:hidden;background:#f8f4ed;}
+  .game-scene .dashboard-reference-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 48%;display:block;}
+  .game-scene .dashboard-content{position:relative;inset:auto;flex:none;padding:5px 7px 6px;background:linear-gradient(145deg,#fffdf9,#f4f8fc);}
+  .game-scene .dashboard-topline{position:relative;inset:auto;display:flex;flex-direction:column;gap:3px;padding:0 0 5px;border:0;border-bottom:1px dashed #c6d4e5;}
+  .game-scene .dashboard-identity{display:flex;align-items:center;justify-content:space-between;padding:0 1px 2px;color:#59708e;}
+  .game-scene .dashboard-identity>div{display:flex;align-items:baseline;gap:4px;}
+  .game-scene .dashboard-identity strong{font-size:10px;}
+  .game-scene .dashboard-identity span{font:6px 'DM Mono';letter-spacing:.08em;}
+  .game-scene .dashboard-identity .status-dot{width:6px;height:6px;border-radius:50%;background:#79b3a9;box-shadow:0 0 0 3px #79b3a928;}
+  .game-scene .dashboard-time,.game-scene .dashboard-location,.game-scene .dashboard-outfit{position:relative;inset:auto;width:100%;height:auto;min-height:25px;display:flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid #e3e8ed;border-radius:6px;background:#fffefa;box-shadow:none;}
+  .game-scene .dashboard-time svg,.game-scene .dashboard-location svg,.game-scene .dashboard-outfit svg{display:block;flex:none;width:12px;height:12px;color:#4f83c0;}
+  .game-scene .dashboard-time span,.game-scene .dashboard-location span,.game-scene .dashboard-outfit span{min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .game-scene .dashboard-time small,.game-scene .dashboard-location small,.game-scene .dashboard-outfit small{font-size:7px;color:#7488a1;}
+  .game-scene .dashboard-time strong,.game-scene .dashboard-location strong,.game-scene .dashboard-outfit strong{font-size:9px;line-height:1.15;color:#3c587d;}
+  .game-scene .dashboard-time strong{display:flex;align-items:baseline;gap:3px;font:500 10px 'DM Mono';}
+  .game-scene .dashboard-time strong em{font-size:7px;}
+  .game-scene .dashboard-stats{position:relative;inset:auto;width:100%;height:auto;display:flex;flex-direction:column;gap:1px;padding:4px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+  .game-scene .dashboard-relationship,.game-scene .dashboard-stats>.stat-row,.game-scene .dashboard-mood{position:relative;flex:none;width:100%;min-height:25px;margin:0;padding:3px 4px;border:0;border-bottom:1px solid #e3e8ed;border-radius:0;background:transparent;box-shadow:none;}
+  .game-scene .dashboard-relationship{min-height:34px;grid-template-columns:1fr auto;gap:2px 4px;border-bottom-color:#e9d5d9;}
+  .game-scene .dashboard-relationship>div:first-child{display:flex;align-items:center;gap:4px;font-size:9px;line-height:1.1;color:#4e6381;}
+  .game-scene .dashboard-relationship>div:first-child svg{width:12px;height:12px;color:#e77b94;}
+  .game-scene .dashboard-relationship>div:first-child small{font-size:7px;color:#8b7880;}
+  .game-scene .dashboard-relationship>strong{font:500 9px 'DM Mono';color:#495f7e;}
+  .game-scene .dashboard-relationship .heart-meter{grid-column:1 / -1;height:4px;border:1px solid #d69baa;background:#fff0f2;}
+  .game-scene .dashboard-relationship .heart-meter i{background:linear-gradient(100deg,#f4a1ad,#ec7790);}
+  .game-scene .dashboard-stats .stat-row{display:grid;grid-template-columns:1fr auto;align-content:center;gap:1px 5px;padding:3px 4px;}
+  .game-scene .dashboard-stats .stat-row>div:first-child{margin:0;display:flex;align-items:center;justify-content:space-between;color:#526987;font-size:9px;line-height:1;}
+  .game-scene .dashboard-stats .stat-row>div:first-child span{display:flex;align-items:center;gap:4px;font-size:9px;}
+  .game-scene .dashboard-stats .stat-row>div:first-child svg{width:12px;height:12px;padding:1px;border-radius:50%;color:#4d81bb;background:#e8f2ff;}
+  .game-scene .dashboard-stats .stat-row b{font:500 9px 'DM Mono';color:#435e81;}
+  .game-scene .dashboard-stats .bar{grid-column:1 / -1;height:4px;border:1px solid #91a8c1;border-radius:99px;background:#f3f5f4;}
+  .game-scene .dashboard-stats .bar i{border-radius:99px;background:linear-gradient(110deg,#6fa5df,#a9c9ed);}
+  .game-scene .dashboard-mood{min-height:24px;display:flex;align-items:center;justify-content:space-between;border-bottom:0;}
+  .game-scene .dashboard-mood>span{display:flex;align-items:center;gap:4px;font-size:9px;color:#526987;}
+  .game-scene .dashboard-mood svg{width:12px;height:12px;color:#4d81bb;}
+  .game-scene .dashboard-mood strong{font-size:9px;color:#465f80;}
+  .game-scene .dashboard-skill{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;min-height:22px;margin-top:3px;padding:3px 5px;border:1px dashed #b4c6dc;border-radius:5px;background:#fffdf8;color:#526987;}
+  .game-scene .dashboard-skill small{font-size:7px;color:#617c9f;}
+  .game-scene .dashboard-skill strong{font:500 9px 'DM Mono';color:#405e84;}
+}
+@media(max-width:360px){
+  .game-scene>.scene-dashboard{width:min(176px,53vw);}
+  .game-scene .dashboard-art{height:64px;}
+  .game-scene .dashboard-content{padding:4px 6px 5px;}
 }
